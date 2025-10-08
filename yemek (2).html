@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anne Yemek Önerisi</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-image: url('resminiz.jpg'); /* Buraya resminizin URL'sini ekleyin */
+      background-size: cover;
+      background-position: center;
+      color: #00FF7F;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    }
+
+    #newRecipeBtn {
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      background-color: #00FF7F;
+      color: black;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px #00FF7F;
+    }
+
+    #newRecipeBtn:hover {
+      background-color: #00CC66;
+      transform: scale(1.05);
+      box-shadow: 0 0 25px #00FF7F;
+    }
+
+    #recipeName {
+      margin-top: 40px;
+      font-size: 2.5rem;
+      font-weight: bold;
+      min-height: 60px;
+      animation: fadeIn 0.5s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+      }
+
+      #newRecipeBtn {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+      }
+
+      #recipeName {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Anne Yemek Önerisi</h1>
+  <button id="newRecipeBtn">Yeni Öneri</button>
+  <div id="recipeName"></div>
+
+  <script>
+    const recipes = [
+      "Fırında Tavuk + Bulgur Pilavı",
+      "Tavuklu Sebzeli Pilav",
+      "Izgara Tavuk + Makarna",
+      "Tavuklu Sebzeli Omlet",
+      "Tavuklu Sebze Sote",
+      "Fırında Baharatlı Tavuk Baget + Pilav"
+    ];
+
+    const btn = document.getElementById('newRecipeBtn');
+    const recipeDiv = document.getElementById('recipeName');
+
+    btn.addEventListener('click', () => {
+      const randomIndex = Math.floor(Math.random() * recipes.length);
+      recipeDiv.textContent = recipes[randomIndex];
+      recipeDiv.style.opacity = 0;
+      setTimeout(() => { recipeDiv.style.opacity = 1; }, 50);
+    });
+  </script>
+
+</body>
+</html>
